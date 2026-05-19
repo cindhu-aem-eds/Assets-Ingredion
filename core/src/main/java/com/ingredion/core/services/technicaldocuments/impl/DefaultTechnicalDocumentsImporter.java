@@ -308,7 +308,10 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
                             }
                         }
                     } catch (Exception e) {
-                        LOG.error("Error deleting technical document asset: {}", e.getStackTrace(), e);
+                        LOG.error("Error deleting technical document asset stack: {}", e.getStackTrace(), e);
+                        LOG.error("Error deleting technical document asset cause: {}", e.getCause(), e);
+                        LOG.error("Error deleting technical document asset: {}", e.getMessage(), e);
+                        
                     }
                 });
             }
