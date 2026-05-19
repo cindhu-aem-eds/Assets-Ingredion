@@ -191,6 +191,7 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
 
                     String name = ((String) it.get("Product_x0020_Name")).replaceFirst("[0-9]+;#", "");
                     if (name.contains("|")) name = StringUtils.substringBefore(name, "|");
+                    LOG.info("value of the name is {}",name);
 
                     String brand = Optional.ofNullable((String) it.get("BrandName")).orElse("Ingredion");
                     String externalUrl = Optional.ofNullable((String) it.get("ExternalURL")).orElse("Internal URL");
