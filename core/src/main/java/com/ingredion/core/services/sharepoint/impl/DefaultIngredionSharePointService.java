@@ -189,6 +189,7 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
                     List<Integer> attrIds = getIntegerList(it, "Attributes0Id");
                     List<Attribute> attrs = attrIds.stream().map(attributesMap::get).collect(Collectors.toList());
 
+                    LOG.info("logging {}",(String) it.get("Product_x0020_Name"));
                     String name = ((String) it.get("Product_x0020_Name")).replaceFirst("[0-9]+;#", "");
                     if (name.contains("|")) name = StringUtils.substringBefore(name, "|");
                     LOG.info("value of the name is {}",name);
