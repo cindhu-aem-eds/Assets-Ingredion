@@ -189,10 +189,18 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
                     List<Integer> attrIds = getIntegerList(it, "Attributes0Id");
                     List<Attribute> attrs = attrIds.stream().map(attributesMap::get).collect(Collectors.toList());
 
-                    LOG.info("logging {}",(String) it.get("Product_x0020_Name"));
-                    String name = ((String) it.get("Product_x0020_Name")).replaceFirst("[0-9]+;#", "");
-                    if (name.contains("|")) name = StringUtils.substringBefore(name, "|");
-                    LOG.info("value of the name is {}",name);
+                    Object rawNameValue = it.get("Product_x0020_Name");
+                    String rawName = rawNameValue != null ? rawNameValue.toString() : "";
+                    if (rawNameValue == null) {
+                        LOG.warn("Missing Product_x0020_Name for product item ID {}", id);
+                    }
+                    LOG.info("logging {}", rawName);
+
+                    String name = rawName.replaceFirst("^[0-9]+;#", "");
+                    if (name.contains("|")) {
+                        name = StringUtils.substringBefore(name, "|");
+                    }
+                    LOG.info("value of the name is {}", name);
 
                     String brand = Optional.ofNullable((String) it.get("BrandName")).orElse("Ingredion");
                     String externalUrl = Optional.ofNullable((String) it.get("ExternalURL")).orElse("Internal URL");
