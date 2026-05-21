@@ -3,6 +3,7 @@ package com.ingredion.core.services.executor.impl;
 import com.adobe.cq.dam.cfm.ContentFragmentException;
 import com.ingredion.core.services.asset.IngredionAssetManager;
 import com.ingredion.core.services.audit.ImporterAuditService;
+import com.ingredion.core.services.enums.ImportStatus;
 import com.ingredion.core.services.executor.ImporterExecutorService;
 import com.ingredion.core.services.notifications.ImporterNotificationService;
 import com.ingredion.core.services.options.ImporterOptions;
@@ -149,7 +150,25 @@ private static final Logger LOG = LoggerFactory.getLogger(DefaultImporterExecuto
         }
         if (options.getTechnicalDocuments()) {
             LOG.info("Importer started for td " );
-            results.addAll(technicalDocumentsImporter.importTechnicalDocuments(options));
+            //results.addAll(technicalDocumentsImporter.importTechnicalDocuments(options));
+            
+            LOG.info("Importer started for td " );
+            List<ImporterResult> importTd = technicalDocumentsImporter.importTechnicalDocuments(options);
+            LOG.info("The size of td for all status {} ", importTd.size());
+            int countTechDocsCreated = 0;
+            int countTechDocsUpdated = 0;
+            for (ImporterResult imp : importTd) {
+                if (ImportStatus.CREATED.equals(imp.getStatus())) {
+                	LOG.info("the technical document td {} is {} ", countTechDocsCreated,imp.getPath());
+                	countTechDocsCreated++;
+                }
+                if (ImportStatus.UPDATED.equals(imp.getStatus())) {
+                	countTechDocsUpdated++;
+                }
+            }
+            LOG.info("The count of td for CREATED status {} ", countTechDocsCreated);
+            LOG.info("The count of td for UPDATED status {} ", countTechDocsUpdated);
+            results.addAll(importTd);
         }
         if (options.isProducts()) {
             results.addAll(productService.importProductData(options));
