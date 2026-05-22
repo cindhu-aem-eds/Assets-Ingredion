@@ -171,7 +171,21 @@ private static final Logger LOG = LoggerFactory.getLogger(DefaultImporterExecuto
             results.addAll(importTd);
         }
         if (options.isProducts()) {
-            results.addAll(productService.importProductData(options));
+                        
+            List<ImporterResult> importprod = productService.importProductData(options);
+            LOG.info("The size of td for all status {} ", importprod.size());
+            int countProdCreated = 0;
+            
+            for (ImporterResult imp : importprod) {
+                if (ImportStatus.CREATED.equals(imp.getStatus())) {
+                	LOG.info("the technical document td {} is {} ", countProdCreated,imp.getPath());
+                	countProdCreated++;
+                }
+                
+            }
+            LOG.info("The count of td for CREATED status {} ", countProdCreated);
+            
+            results.addAll(importprod);
         }
 
         if (options.isReplicate()) {
