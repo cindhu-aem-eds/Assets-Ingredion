@@ -160,6 +160,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             Map<String, Object> jobProps = new HashMap<>();
             LOG.info(" Creating or Updating assets checking url is {} and the path  is {}",url,assetPath);
             url = url.replace("'", "%27");
+            url = url.replace("%28", "(").replace("%29", ")");
             if (url.contains("#")) {
                 url = url.replace("#", "%23").replace(" ", "%20");
                 LOG.info(" url is {} ",url);

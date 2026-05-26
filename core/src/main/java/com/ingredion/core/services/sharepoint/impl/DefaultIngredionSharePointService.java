@@ -425,7 +425,7 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
             StringBuilder urlBuilder = new StringBuilder();
             urlBuilder.append(sharePointUrl)
                     .append("/_api/Web/Lists/getbytitle('")
-                    .append(URLEncoder.encode(title, StandardCharsets.UTF_8).replace("+", "%20"))
+                    .append(URLEncoder.encode(title, StandardCharsets.UTF_8).replace("+", "%20").replace("%27", "'").replace("#", "%23"))
                     .append("')/Items");
 
             // Add top param
