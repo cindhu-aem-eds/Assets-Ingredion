@@ -165,6 +165,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
                 url = url.replace("#", "%23").replace(" ", "%20");
                 LOG.info(" url is {} ",url);
             }
+            LOG.info(" url is outside the if block {} ",url);
             jobProps.put("assetPath", assetPath);
             jobProps.put("fileName", fileName);
             jobProps.put("url", url);
