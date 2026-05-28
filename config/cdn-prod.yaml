@@ -117,39 +117,21 @@ data:
           originName: eds-origin
           skipCache: false
 
-      - name: aem65-origin-rule
+      - name: eds-dam-co
         when:
           allOf:
             - reqProperty: domain
-              in: [ "www.ingredion.com", "ingredion.com", "ingredion.us", "www.ingredion.us" ]
+              in: [ "www.ingredion.com", "ingredion.com" ]
             - reqProperty: tier
               matches: "publish"
             - reqProperty: path
-              doesNotMatch: "^/bin/ingredion-com.*"
-            - reqProperty: path
-              matches: ".*"
-            - reqHeader: Referer
-              doesNotMatch: "^https://.*.ingredion.com/.*"
+              matches: "^/content/dam/.*"
         action:
           type: selectOrigin
           originName: eds-origin
           skipCache: false
-
-      - name: aem65-sites-rule
-        when:
-          allOf:
-            - reqProperty: domain
-              in: [ "www.ingredion.com", "ingredion.com", "ingredion.us", "www.ingredion.us" ]
-            - reqProperty: tier
-              matches: "publish"
-            - reqProperty: path
-              matches: "^(/na/es-mx.*|/na/disclaimer.*|/sa/pt-br.*|/sa/es-co.*|/sa/es-ar.*|/emea/en-uk.*|/apac/en-sg.*|/apac/ja-jp.*)"
-        action:
-          type: selectOrigin
-          originName: aem65-origin
-          skipCache: false
-
-      - name: aem65-origin-rule-kerr
+      
+      - name: aem-origin-rule-kerr
         when:
           allOf:
             - reqProperty: domain
@@ -173,13 +155,6 @@ data:
       - name: eds-origin
         domain: main--ingredion--aemsites.aem.live
         forwardHost: false
-        forwardCookie: true
-        forwardAuthorization: false
-        timeout: 60
-
-      - name: aem65-origin
-        domain: ingredion65prod.adobecqms.net
-        forwardHost: true
         forwardCookie: true
         forwardAuthorization: false
         timeout: 60
