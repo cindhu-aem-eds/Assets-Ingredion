@@ -117,20 +117,6 @@ data:
           originName: eds-origin
           skipCache: false
 
-      - name: eds-dam-co
-        when:
-          allOf:
-            - reqProperty: domain
-              in: [ "www.ingredion.com", "ingredion.com" ]
-            - reqProperty: tier
-              matches: "publish"
-            - reqProperty: path
-              matches: "^/content/dam/.*"
-        action:
-          type: selectOrigin
-          originName: eds-origin
-          skipCache: false
-
       - name: aem65-origin-rule
         when:
           allOf:
