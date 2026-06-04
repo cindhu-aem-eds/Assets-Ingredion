@@ -1,0 +1,8 @@
+{
+  "tenantId": "your-azure-tenant-id",
+  "clientId": "your-azure-app-client-id",
+  "scope": "https://ingredion.sharepoint.com/.default",
+  "serviceUser": "aem-sharepoint-certificate-user",
+  "keyStoreAlias": "aem-sharepoint-cert",
+  "keyPassword": "$[secret:KEY_PASSWORD]"
+}
