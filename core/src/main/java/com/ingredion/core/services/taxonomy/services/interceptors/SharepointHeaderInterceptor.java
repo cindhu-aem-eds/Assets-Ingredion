@@ -24,6 +24,7 @@ public class SharepointHeaderInterceptor implements HttpRequestInterceptor {
         LOG.info("Inside SharePoint Header Interceptor");
         try {
             String accessToken = tokenService.getAccessToken();
+            LOG.info("acess Token in certificate : {}",accessToken);
             if (accessToken != null && !accessToken.isEmpty()) {
                 request.addHeader("Authorization", "Bearer " + accessToken);
             } else {
