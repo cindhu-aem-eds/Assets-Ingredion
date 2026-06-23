@@ -162,7 +162,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             if (url.contains("#")) {
                 url = url.replace("#", "%23").replace(" ", "%20");
             }
-            LOG.info("URL after encoding: {}", url);
+            LOG.info("URL after encoding: {} and id is {}", url,id);
             jobProps.put("assetPath", assetPath);
             jobProps.put("fileName", fileName);
             jobProps.put("url", url);
