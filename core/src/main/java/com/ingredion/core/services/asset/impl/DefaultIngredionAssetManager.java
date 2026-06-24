@@ -162,7 +162,8 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             if (url.contains("#")) {
                 url = url.replace("#", "%23").replace(" ", "%20");
             }
-            LOG.info("URL after encoding: {} and id is {}", url,id);
+            LOG.info("sds url is {} and the title is {} and url {} id {} properties {}, import options {}", assetPath,fileName,url,id,properties.entrySet(),importOption);
+            
             jobProps.put("assetPath", assetPath);
             jobProps.put("fileName", fileName);
             jobProps.put("url", url);
@@ -172,6 +173,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             jobManager.addJob(JOB_TOPIC, jobProps);
 
         } catch (Exception e) {
+        	LOG.info("i am in exception", e);
             LOG.error("Failed to create or update asset", e);
         }
         return asset;

@@ -124,7 +124,8 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
 			TechnicalDocument sds = technicalDocument;
 			Resource assetFolder = assetManager.getAssetFolder(PATH_SDS, sds.getLanguageCode());
 			assetResource = assetFolder.getChild(name);
-
+			
+			LOG.info("the language code is {} and the path is {}",sds.getLanguageCode(),PATH_SDS);
 			if (assetResource != null) {
 				Calendar assetLastModified = getAssetLastModified(assetResource);
 				if (force) {
@@ -144,14 +145,15 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
 			}
 
 			Boolean isPublic = sds.isPublick();
+			
 			LOG.debug("SDS public flag: {} for document: {} type: {}", isPublic, docName, docType);
-
+			LOG.info("entering the if condition to create", sds.getTitle());
 			if (status != ImportStatus.IGNORED && Boolean.TRUE.equals(isPublic)) {
 				docUrl = sds.getUrl();
-
+				LOG.info("sds url is {} and the title is {} ", sds.getUrl(),sds.getTitle());
 				if (!StringUtils.isEmpty(docUrl)) {
 					String[] productNumber = new String[] { sds.getProductNumber() };
-
+					LOG.info("sds inside property populating {} ",sds.getTitle());
 					Map<String, Object> properties = new HashMap<>();
 					properties.put(PROPERTY_ID, sds.getId());
 					properties.put(PROPERTY_PRODUCT_NAME, sds.getTitle());
