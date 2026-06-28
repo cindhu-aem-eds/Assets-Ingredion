@@ -272,7 +272,8 @@ public class IngredientAssets {
         if (region != null && productId != null) {
             try {
                 List<TechnicalDocumentAsset> technicalDocumentAssets = assetManager.getTechnicalDocumentAssets(region, productId).stream()
-                        .filter(asset -> asset.getTechnicalDocument().getDocumentType() != null && asset.getTechnicalDocument().getDocumentType().isPublick()).collect(Collectors.toList());
+                        .filter(asset -> asset.getTechnicalDocument().getDocumentType() != null
+                         && asset.getTechnicalDocument().getDocumentType().isPublick()).collect(Collectors.toList());
                 for (TechnicalDocumentAsset asset : technicalDocumentAssets) {
                     TechnicalDocumentsView technicalDocumentsView = new TechnicalDocumentsView();
                     technicalDocumentsView.setDocumentType(asset.getTechnicalDocument().getDocumentType().getDisplayName());
@@ -282,8 +283,11 @@ public class IngredientAssets {
                     log.info("MIME type using new util class: {}",assetFormat);
                     technicalDocumentsView.setFormat(assetFormat);
                     technicalDocumentsView.setSize(FileUtils.byteCountToDisplaySize(asset.getAsset().getOriginal().getSize()));
-                    technicalDocumentsView.setPath(asset.getPath());
+                    //technicalDocumentsView.setPath(asset.getPath());
+                    String downloadUrl = "/bin/ingredion-com/viewdownload?path=" + asset.getPath();
+                    technicalDocumentsView.setPath(downloadUrl);
                     technicalDocumentsView.setId(asset.getMetadataValue("ingredion:id"));
+                    technicalDocumentsView.setTitle(asset.getMetadataValue("ingredion:title"));
                     technicalDocumentAssetsViewList.add(technicalDocumentsView);
                     Collections.sort(technicalDocumentAssetsViewList, new TechnicalDocumentsViewComparator());
                 }
