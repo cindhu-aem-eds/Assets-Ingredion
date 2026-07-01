@@ -164,7 +164,7 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
 					properties.put(PROPERTY_PUBLIC, sds.isPublick());
 					properties.put(PROPERTY_EXTRANET, sds.isExtranet());
 
-					assetManager.createOrUpdateAsset(assetFolder, name, docUrl, properties, sds.getId(), "sds");
+					assetManager.createOrUpdateAsset(assetFolder, name, docUrl, properties, sds.getId(), "sdsShare");
 					LOG.info("after create or update sds url is {} and the title is {} ", sds.getUrl(),sds.getTitle());
 				} else {
 					LOG.info("Input stream is null for SDS: {} | Status: {} | Folder: {}", docName, status,

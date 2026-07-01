@@ -115,7 +115,7 @@ public class AssetUploadServiceImpl implements AssetUploadService {
             String assetFolderPath = assetPath.substring(0, lastSlashIndex);
             InputStream inputStream = null;
             // Get the input stream based on the import option
-            if ("technicalDocuments".equals(importOption) || ("technicalDocuments".equals(importOption) && (sdsId != null && sdsId != -1))) {
+            if ("technicalDocuments".equals(importOption) || ("sdsShare".equals(importOption) && (sdsId != null && sdsId != -1))) {
             	log.info("asset upload import{}, fileName {} ,sdsId {} ", importOption,fileName,sdsId);
             	log.info("Import Options:{}", importOption);
                 if (url == null || url.isEmpty()) {
