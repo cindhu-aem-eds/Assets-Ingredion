@@ -171,6 +171,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             jobProps.put("properties", properties);
             jobProps.put("importOption", importOption);
             jobManager.addJob(JOB_TOPIC, jobProps);
+            LOG.info("after job ");
 
         } catch (Exception e) {
         	LOG.info("i am in exception", e);

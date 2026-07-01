@@ -279,10 +279,12 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
                                 productNumber = productNumber.replace("]", " ").trim();
                         }
                     }
-                    LOG.info("sharepoint title is  :{}",(String) it.get("LinkFilename"));
-                    return new TechnicalDocument(id, (String) it.get("LinkFilename"), getModified(it),
-                            documentType, "Yes".equals(it.get("Public")), "Yes".equals(it.get("Extranet")),
-                            productsForDoc, url, languageCode, productNumber);
+                    LOG.info("my sharepoint title is  :{}",(String) it.get("LinkFilename"));
+                    
+                    	return new TechnicalDocument(id, (String) it.get("LinkFilename"), getModified(it),
+                        documentType, "Yes".equals(it.get("Public")), "Yes".equals(it.get("Extranet")),
+                        productsForDoc, url, languageCode, productNumber);
+                    
                 })
                 .collect(Collectors.toList());
     }
