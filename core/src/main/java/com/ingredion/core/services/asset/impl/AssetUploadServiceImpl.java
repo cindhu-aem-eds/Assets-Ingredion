@@ -116,7 +116,7 @@ public class AssetUploadServiceImpl implements AssetUploadService {
             InputStream inputStream = null;
             // Get the input stream based on the import option
             log.info("Get the input stream based on the import option asset upload import {}, fileName {} ,sdsId {} ", importOption,fileName,sdsId);
-            if ("technicalDocuments".equals(importOption) || ("sdsShare".equals(importOption) && (sdsId != null && sdsId != -1))) {
+            if ("technicalDocuments".equals(importOption) || "sdsShare".equals(importOption)) {
             	log.info("asset upload import {}, fileName {} ,sdsId {} ", importOption,fileName,sdsId);
             	log.info("Import Options:{}", importOption);
                 if (url == null || url.isEmpty()) {
