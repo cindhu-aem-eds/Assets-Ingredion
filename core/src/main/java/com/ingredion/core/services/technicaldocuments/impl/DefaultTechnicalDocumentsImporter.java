@@ -153,7 +153,7 @@ public class DefaultTechnicalDocumentsImporter implements TechnicalDocumentsImpo
 				LOG.info("sds url is {} and the title is {} ", sds.getUrl(),sds.getTitle());
 				if (!StringUtils.isEmpty(docUrl)) {
 					String[] productNumber = new String[] { sds.getProductNumber() };
-					LOG.info("sds inside property populating {} ",sds.getTitle());
+					LOG.info("hi sds inside property populating {} ",sds.getTitle());
 					Map<String, Object> properties = new HashMap<>();
 					properties.put(PROPERTY_ID, sds.getId());
 					properties.put(PROPERTY_PRODUCT_NAME, sds.getTitle());

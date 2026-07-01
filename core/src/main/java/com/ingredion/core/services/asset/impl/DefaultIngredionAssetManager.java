@@ -162,7 +162,7 @@ public class DefaultIngredionAssetManager  implements IngredionAssetManager {
             if (url.contains("#")) {
                 url = url.replace("#", "%23").replace(" ", "%20");
             }
-            LOG.info("sds url is {} and the title is {} and url {} id {} properties {}, import options {}", assetPath,fileName,url,id,properties.entrySet(),importOption);
+            LOG.info("hi sds url is {} and the title is {} and url {} id {} properties {}, import options {}", assetPath,fileName,url,id,properties.entrySet(),importOption);
             
             jobProps.put("assetPath", assetPath);
             jobProps.put("fileName", fileName);
