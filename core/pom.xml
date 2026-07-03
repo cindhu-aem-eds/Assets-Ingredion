@@ -43,8 +43,11 @@
                         </goals>
                         <configuration>
                             <bnd><![CDATA[
-Import-Package:!com.nimbusds.*,!org.bouncycastle.*,!sun.misc,!net.jcip.annotations,!jcifs.*,!com.google.crypto.tink.*,javax.annotation;version=0.0.0,*
-Export-Package:com.nimbusds.*,net.sourceforge.jtds.jdbc,org.osgi.service.jdbc;version="1.1.0"
+Import-Package: \
+        !org.objectweb.asm, \
+        javax.annotation;version=0.0.0, \
+        *
+Export-Package:org.osgi.service.jdbc;version="1.1.0",\
                                 ]]></bnd>
                         </configuration>
                     </execution>
@@ -84,27 +87,13 @@ Export-Package:com.nimbusds.*,net.sourceforge.jtds.jdbc,org.osgi.service.jdbc;ve
                 <extensions>true</extensions>
                 <configuration>
 					<instructions>
-						<Embed-Dependency>
-							jtds;scope=compile|runtime,
-							nimbus-jose-jwt;scope=compile|runtime,
-							json-smart;scope=compile|runtime,
-							accessors-smart;scope=compile|runtime
-						</Embed-Dependency>
-						<Export-Package>
-							net.sourceforge.jtds.jdbc,
-							com.nimbusds.*
-						</Export-Package>
-						<Import-Package>
-							!com.nimbusds.*,
-							!org.bouncycastle.*,
-							!sun.misc,
-							!net.jcip.annotations,
-							!jcifs.*,
-							!com.google.crypto.tink.*,
-							com.mysql.*,
-							*
-						</Import-Package>
-					</instructions>
+                        <Embed-Dependency>jtds;scope=compile|runtime</Embed-Dependency>
+                        <Embed-Transitive>true</Embed-Transitive>
+                        <Export-Package>net.sourceforge.jtds.jdbc</Export-Package>
+                        <Import-Package>
+                            com.mysql.*;
+                        </Import-Package>
+                    </instructions>
                 </configuration>
             </plugin>
         </plugins>
@@ -213,19 +202,25 @@ Export-Package:com.nimbusds.*,net.sourceforge.jtds.jdbc,org.osgi.service.jdbc;ve
 		<dependency>
 			<groupId>com.nimbusds</groupId>
 			<artifactId>nimbus-jose-jwt</artifactId>
-			<version>9.37</version>
+			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>net.minidev</groupId>
 			<artifactId>json-smart</artifactId>
-			<version>2.5.0</version>
+			<scope>compile</scope>
 		</dependency>
 
 		<dependency>
 			<groupId>net.minidev</groupId>
 			<artifactId>accessors-smart</artifactId>
-			<version>2.5.0</version>
+			<scope>compile</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.servicemix.bundles</groupId>
+			<artifactId>org.apache.servicemix.bundles.jcip-annotations</artifactId>
+			<scope>provided</scope>
 		</dependency>
     </dependencies>
 </project>

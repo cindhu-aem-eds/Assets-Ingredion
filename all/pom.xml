@@ -113,9 +113,47 @@
                             <groupId>com.ingredion</groupId>
                             <artifactId>aem-ingredion-project.core</artifactId>
                             <target>/apps/ingredion-packages/application/install</target>
-                        </embedded>
+                        </embedded>  
+                                              
+                        <!-- Nimbus JOSE+JWT deployed as OSGi bundles to AEMaaCS runtime -->
+						<embedded>
+							<groupId>com.nimbusds</groupId>
+							<artifactId>nimbus-jose-jwt</artifactId>
+							<type>jar</type>
+							<target>/apps/ingredion-packages/application/install</target>
+						</embedded>
 
-                        <!--<embedded>
+						<embedded>
+							<groupId>net.minidev</groupId>
+							<artifactId>json-smart</artifactId>
+							<type>jar</type>
+							<target>/apps/ingredion-packages/application/install</target>
+						</embedded>
+
+						<embedded>
+							<groupId>net.minidev</groupId>
+							<artifactId>accessors-smart</artifactId>
+							<type>jar</type>
+							<target>/apps/ingredion-packages/application/install</target>
+						</embedded>
+						
+						<!-- Required transitive dependency for accessors-smart -->
+						<embedded>
+							<groupId>org.ow2.asm</groupId>
+							<artifactId>asm</artifactId>
+							<type>jar</type>
+							<target>/apps/ingredion-packages/application/install</target>
+						</embedded>
+
+						<embedded>
+							<groupId>org.apache.servicemix.bundles</groupId>
+							<artifactId>
+								org.apache.servicemix.bundles.jcip-annotations</artifactId>
+							<type>jar</type>
+							<target>/apps/ingredion-packages/application/install</target>
+						</embedded>
+
+						<!--<embedded>
                             <groupId>org.cid15.aem.groovy.console</groupId>
                             <artifactId>aem-groovy-console-all</artifactId>
                             <type>zip</type>
@@ -252,7 +290,33 @@
             <groupId>com.microsoft.sqlserver</groupId>
             <artifactId>mssql-jdbc</artifactId>
         </dependency>
-        <!--<dependency>
+        
+        <!-- Nimbus JOSE+JWT -->
+		<dependency>
+			<groupId>com.nimbusds</groupId>
+			<artifactId>nimbus-jose-jwt</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>net.minidev</groupId>
+			<artifactId>json-smart</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>net.minidev</groupId>
+			<artifactId>accessors-smart</artifactId>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.ow2.asm</groupId>
+			<artifactId>asm</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.servicemix.bundles</groupId>
+			<artifactId>org.apache.servicemix.bundles.jcip-annotations</artifactId>
+		</dependency>
+		<!--<dependency>
             <groupId>org.cid15.aem.groovy.console</groupId>
             <artifactId>aem-groovy-console-all</artifactId>
             <version>18.0.2</version>
