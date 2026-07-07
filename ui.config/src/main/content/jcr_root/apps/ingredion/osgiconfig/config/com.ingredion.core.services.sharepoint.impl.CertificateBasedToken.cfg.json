@@ -1,0 +1,8 @@
+{
+  "tenantId": "8d88c9c2-2058-486d-9cd4-2fc9010326bc",
+  "clientId": "19f14a3c-4079-45e6-bad7-60dce193298d",
+  "scope": "https://ingredion.sharepoint.com/.default",
+  "serviceUser": "aem-sharepoint-certificate-user",
+  "keyStoreAlias": "aem-sharepoint-cert",
+  "keyPassword": "$[secret:KEY_PASSWORD]"
+}

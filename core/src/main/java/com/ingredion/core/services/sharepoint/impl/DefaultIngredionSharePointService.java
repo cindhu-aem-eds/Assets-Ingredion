@@ -41,6 +41,9 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
     private static final Logger LOG = LoggerFactory.getLogger(DefaultIngredionSharePointService.class);
     @Reference
     private ResourceResolverFactory resourceResolverFactory;
+    
+    @Reference
+    TokenService tokenService;
 
     private volatile SharePointConfig config;
     public static final String DEFAULT_SHAREPOINT_DOMAIN = "NA";
@@ -675,19 +678,15 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
     	LOG.info("Inside Build Http Client Method");
         int connectTimeout = configuration.connectTimeout();
         int socketTimeout = configuration.socketTimeout();
-        String clientID = configuration.clientID();
-        String secretKey = configuration.secretKey();
-        String tokenUrl = configuration.endPoint();
-        String resource = configuration.resource();
-        
-        LOG.info("OSGI CONFIG VARIABLE - {} {} {} {}", clientID,secretKey,tokenUrl,resource);
+
         RequestConfig requestConfig = RequestConfig.custom()
                 .setConnectTimeout(connectTimeout)
                 .setSocketTimeout(socketTimeout)
                 .build();
-
+        
+        
         // Interceptors
-        HttpRequestInterceptor sharepointHeaderInterceptor = new SharepointHeaderInterceptor(tokenUrl, clientID, secretKey, resource);
+        HttpRequestInterceptor sharepointHeaderInterceptor = new SharepointHeaderInterceptor(tokenService);
         HttpRequestInterceptor loggingRequestInterceptor = new LoggingRequestInterceptor();
         HttpResponseInterceptor loggingResponseInterceptor = new LoggingResponseInterceptor();
 

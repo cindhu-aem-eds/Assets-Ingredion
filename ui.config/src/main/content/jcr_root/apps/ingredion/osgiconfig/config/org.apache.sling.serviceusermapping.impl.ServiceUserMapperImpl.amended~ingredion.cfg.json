@@ -7,6 +7,7 @@
         "aem-ingredion-project.core:sdsImporter=sdsImporter",
         "aem-ingredion-project.core:sdsLocaleService=sdsLocaleService",
         "aem-ingredion-project.core:assetManager=assetManager",
-        "aem-ingredion-project.core:importerReplicationService=importerReplicationService"
+        "aem-ingredion-project.core:importerReplicationService=importerReplicationService",
+		"aem-ingredion-project.core:aem-sharepoint-certificate-user=aem-sharepoint-certificate-user"
     ]
 }
