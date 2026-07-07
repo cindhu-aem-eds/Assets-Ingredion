@@ -442,12 +442,7 @@ public class DefaultIngredionSharePointService implements IngredionSharePointSer
             LOG.info("Inside Build Http Client in ItemListAsJSON");
             HttpResponse response = httpClient.execute(request);
             HttpEntity entity = response.getEntity();
-            String responseBody = entity != null
-                    ? EntityUtils.toString(entity, StandardCharsets.UTF_8)
-                    : "";
-            LOG.error("Status : {}", response.getStatusLine().getStatusCode());
-            LOG.error("Response : {}", responseBody);
-            LOG.error("URL : {}", url);
+            LOG.info("Built URL: {} {}", response.getStatusLine().getStatusCode(), url);
             if (entity == null || response.getStatusLine().getStatusCode() != 200) {
                 LOG.error("Entity is null from HttpClient for SharePoint list: {}", title);
                 Thread.sleep(3000);
